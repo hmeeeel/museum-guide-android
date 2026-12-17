@@ -4,6 +4,8 @@ package com.example.myapplication.data.supabase;
 import android.util.Base64;
 import android.util.Log;
 
+import com.example.myapplication.BuildConfig;
+
 import org.json.JSONObject;
 
 import java.util.concurrent.TimeUnit;
@@ -13,8 +15,8 @@ import okhttp3.Request;
 
 public class SupabaseClient {
 
-    public static final String SUPABASE_URL = "https://cvheyhcknzfpgjpbhvnz.supabase.co";
-    public static final String SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2aGV5aGNrbnpmcGdqcGJodm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMDY1ODQsImV4cCI6MjA5Mzc4MjU4NH0.rcE7ndulcSPVaZndCb9CPyUK2QYVhTmM45-Y4Un3kqw";
+    public static final String SUPABASE_URL = BuildConfig.SUPABASE_URL;
+    public static final String SUPABASE_ANON_KEY = BuildConfig.SUPABASE_ANON_KEY;
     public static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
     private static volatile SupabaseClient instance;

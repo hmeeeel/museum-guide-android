@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
-    // УДАЛИТЬ: id("com.google.gms.google-services")
 }
 
-//val mapkitApiKey = rootProject.extra["mapkitApiKey"] as String
+val localProperties = Properties().apply {
+    val localFile = rootProject.file("local.properties")
+    if (localFile.exists()) {
+        localFile.inputStream().use { load(it) }
+    }
+}
+
+fun localProp(key: String): String =
+    localProperties.getProperty(key, "").replace("\"", "\\\"")
 
 android {
     namespace = "com.example.myapplication"
@@ -16,9 +25,9 @@ android {
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "MAPKIT_API_KEY", "\"7efa5239-470e-406e-adf5-4edc2d567c88\"")
-        buildConfigField("String", "SUPABASE_URL", "\"https://cvheyhcknzfpgjpbhvnz.supabase.co/rest/v1/\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2aGV5aGNrbnpmcGdqcGJodm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMDY1ODQsImV4cCI6MjA5Mzc4MjU4NH0.rcE7ndulcSPVaZndCb9CPyUK2QYVhTmM45-Y4Un3kqw\"")
+        buildConfigField("String", "MAPKIT_API_KEY", "\"${localProp("MAPKIT_API_KEY")}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${localProp("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${localProp("SUPABASE_ANON_KEY")}\"")
     }
 
     buildTypes {

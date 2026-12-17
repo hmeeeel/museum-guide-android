@@ -1,0 +1,8 @@
+# Скопируйте этот файл в local.properties и укажите свои значения.
+# Файл local.properties добавлен в .gitignore и не попадает в репозиторий.
+
+sdk.dir=/path/to/Android/Sdk
+
+MAPKIT_API_KEY=your_yandex_mapkit_api_key
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_ANON_KEY=your_supabase_anon_key

@@ -171,5 +171,6 @@ public class RoutesActivity extends BaseActivity implements RouteAdapter.OnRoute
         super.onResume();
         BottomNavigationView nav = findViewById(R.id.menu_navigation);
         if (nav != null) nav.setSelectedItemId(R.id.nav_routes);
+        viewModel.refresh();
     }
 }
